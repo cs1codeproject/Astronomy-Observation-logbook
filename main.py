@@ -1,6 +1,6 @@
 from drafter import *
 from dataclasses import dataclass
-from bakery import assert_equal as bakery_assert_equal
+from bakery import assert_equal
 
 @dataclass
 class Observation:
@@ -51,19 +51,19 @@ def add_observation_page(state: State) -> Page:
         TextBox("object_name", ""),
 
         "Object Type:",
-        SelectBox("object_type", ["Moon", "Planet", "Star", "Nebula", "Galaxy"]),
+        SelectBox("object_type", ["Moon", "Planet", "Star", "Nebula", "Galaxy"]), "\n",
 
         "Date (e.g., YYYY-MM-DD):",
         TextBox("date", ""),
         
         "Visibility Rating: Bortle scale(1-9)",
-        TextBox("visibility", ""),
+        TextBox("visibility", ""), "\n", 
 
         "Cloudy?",
-        CheckBox("cloudy", False),
+        CheckBox("cloudy", False), "\n",
 
         "Add to Favorites?",
-        CheckBox("favorite", False),
+        CheckBox("favorite", False), "\n",
 
         "Notes:",
         TextArea("notes", ""),
@@ -126,7 +126,7 @@ def summary_page(state: State) -> Page:
     if observation_count > 0:
         average_visibility = (total_visibility / observation_count)
         stats_contents = [
-            f"Total Observations: {observation_count}",
+            f"Total Observations: {observation_count}", "\n",
             f"Average Bortle Rating: {round(average_visibility, 2)}",
             f"Cloudy Observations: {cloudy_count}",
             f"Most Recent Object: {state.last_object_viewed}"
@@ -161,7 +161,7 @@ def view_log_page(state: State) -> Page:
             log_contents.append(f"Visibility: {obs.visibility}")
             log_contents.append(f"Cloudy: {obs.cloudy}")
             log_contents.append(f"Notes: {obs.notes}")
-            log_contents.append("---")
+            log_contents.append("\n")
             
     return Page(state, [Header("All Observations Logged")] + log_contents + [Button("Back Home", index)])
 
@@ -335,14 +335,5 @@ assert_equal(
             Button("Favorites", "favorites_page"),
             Button("Clear Log", "clear_observations"),
             Button("View Log", "view_log_page")]))
-
-set_site_information(
-    "Astronomy Observation Logbook",
-    "Austin M",
-    "An app to log and track astronomy observations."
-    "",
-    "",
-    ""
-)
 
 start_server(State([], {}, 0, "Welcome to the Observation Logbook", "None"))
