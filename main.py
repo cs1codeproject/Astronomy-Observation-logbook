@@ -1,6 +1,5 @@
 from drafter import *
 from dataclasses import dataclass
-from bakery import assert_equal
 set_site_information(
     author="Austin Myhre",
     description="A logbook to help track astronomical observations",
