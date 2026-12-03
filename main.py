@@ -5,7 +5,7 @@ set_site_information(
     description="A logbook to help track astronomical observations",
     sources=[],
     planning="See links for planning documents",
-    links=["Copy of CS1 Final Project 1_ Design.pdf", "Copy of CS1 Final Project 0_ Pick a Problem.pdf"]
+    links=["Copy of CS1 Final Project 0_ Pick a Problem (1).pdf", "Copy of CS1 Final Project 1_ Design.pdf"]
 )
 
 @dataclass
