@@ -4,7 +4,7 @@ set_site_information(
     author="Austin Myhre",
     description="A logbook to help track astronomical observations",
     sources=[],
-    planning="See links for planning documents",
+    planning="https://drive.google.com/drive/folders/1xMwP2PULOw77XISGoYuY00Riof1JaOwA?usp=sharing",
     links=["https://drive.google.com/drive/folders/1xMwP2PULOw77XISGoYuY00Riof1JaOwA?usp=sharing"]
 )
 
